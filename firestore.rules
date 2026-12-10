@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /parties/{key}/{col}/{id} {
+      allow read: if key.size() >= 40;
+      allow create, update: if key.size() >= 40
+        && col in ['commits', 'scores', 'rsvp', 'pledges', 'ideas', 'photos', 'roadmap', 'playlist'];
+      allow delete: if false;
+    }
+  }
+}
